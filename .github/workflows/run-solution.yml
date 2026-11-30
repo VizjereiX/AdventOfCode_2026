@@ -1,0 +1,52 @@
+name: Run Advent of Code solution
+
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: Day number (1-12)
+        required: true
+        type: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - "5"
+          - "6"
+          - "7"
+          - "8"
+          - "9"
+          - "10"
+          - "11"
+          - "12"
+      task:
+        description: Task number
+        required: true
+        type: choice
+        options:
+          - "1"
+          - "2"
+      puzzle_input:
+        description: Puzzle input (visible to users with access to this workflow run)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run selected solution
+        env:
+          AOC_DAY: ${{ inputs.day }}
+          AOC_TASK: ${{ inputs.task }}
+          AOC_INPUT: ${{ inputs.puzzle_input }}
+        run: python run.py run --day "$AOC_DAY" --task "$AOC_TASK" --input-env AOC_INPUT

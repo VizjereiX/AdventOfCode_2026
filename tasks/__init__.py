@@ -1,0 +1,1 @@
+"""Day-specific solution strategies."""
