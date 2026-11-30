@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from collections.abc import Iterator
 import logging
 
 
@@ -11,6 +12,14 @@ class Solution(ABC):
     @abstractmethod
     def solve(self, input_text: str) -> object:
         """Return the answer for the provided puzzle input."""
+
+    def get_input(self, input_text: str) -> Iterator[str]:
+        """Enumerate the non-empty lines of the input string."""
+        for line in input_text.splitlines():
+            value = line.strip()
+            if not value:
+                continue           
+            yield value
 
 
 class SumSolution(Solution):
