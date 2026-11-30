@@ -28,6 +28,33 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(result, 0)
         self.assertEqual(stdout.getvalue().count("PASS "), 24)
 
+    def test_test_mode_checks_selected_repository_fixture(self):
+        stdout = io.StringIO()
+        with redirect_stdout(stdout), redirect_stderr(io.StringIO()):
+            result = run.main(["test", "--day", "12", "--task", "2"])
+        self.assertEqual(result, 0)
+        self.assertEqual(stdout.getvalue().strip(), "PASS day12 part2: 55")
+
+    def test_test_workflow_uses_fixtures_without_puzzle_input(self):
+        workflow = run.ROOT / ".github" / "workflows" / "test-solution.yml"
+        content = workflow.read_text(encoding="utf-8")
+        expected_command = 'run: python run.py test --day "$AOC_DAY" --task "$AOC_TASK"'
+        self.assertIn(expected_command, content)
+        self.assertNotIn("puzzle_input", content)
+        self.assertNotIn("AOC_INPUT", content)
+
+    def test_solve_does_not_log_raw_environment_input(self):
+        private_input = "private-puzzle-data"
+        stdout = io.StringIO()
+        stderr = io.StringIO()
+        with patch.dict(os.environ, {"AOC_TEST_INPUT": private_input}):
+            with redirect_stdout(stdout), redirect_stderr(stderr):
+                result = run.main(
+                    ["run", "--day", "1", "--task", "1", "--input-env", "AOC_TEST_INPUT"]
+                )
+        self.assertEqual(result, 1)
+        self.assertNotIn(private_input, stdout.getvalue() + stderr.getvalue())
+
     def test_environment_input_is_not_printed_on_missing_variable(self):
         stdout = io.StringIO()
         stderr = io.StringIO()

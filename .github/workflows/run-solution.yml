@@ -1,4 +1,4 @@
-name: Run Advent of Code solution
+name: Solve Advent of Code solution
 
 on:
   workflow_dispatch:
