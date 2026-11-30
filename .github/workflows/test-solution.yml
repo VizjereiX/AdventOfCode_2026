@@ -40,6 +40,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install selected day's dependencies
+        env:
+          AOC_DAY: ${{ inputs.day }}
+        run: python -m pip install -r "tasks/day$(printf '%02d' "$AOC_DAY")/requirements.txt"
       - name: Test selected solution with repository fixtures
         env:
           AOC_DAY: ${{ inputs.day }}

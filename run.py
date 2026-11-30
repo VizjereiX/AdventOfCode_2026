@@ -47,6 +47,13 @@ def fixture_path(day: int, name: str) -> Path:
     return TASKS_DIR / f"day{day:02d}" / name
 
 
+def task_fixture_path(day: int, task: int, kind: str) -> Path:
+    task_path = fixture_path(day, f"part{task}_{kind}.txt")
+    if kind == "input" and not task_path.exists():
+        return fixture_path(day, "input.txt")
+    return task_path
+
+
 def selected_tasks(day: int | None, task: int | None):
     days = (day,) if day is not None else range(1, 13)
     for selected_day in days:
@@ -58,8 +65,10 @@ def selected_tasks(day: int | None, task: int | None):
 def run_tests(day: int | None, task: int | None, logger: logging.Logger) -> bool:
     passed = True
     for selected_day, selected_task in selected_tasks(day, task):
-        input_text = fixture_path(selected_day, "input.txt").read_text(encoding="utf-8")
-        expected = fixture_path(selected_day, "response.txt").read_text(
+        input_text = task_fixture_path(selected_day, selected_task, "input").read_text(
+            encoding="utf-8"
+        )
+        expected = task_fixture_path(selected_day, selected_task, "response").read_text(
             encoding="utf-8"
         ).strip()
         solution = load_solution(selected_day, selected_task, logger)
@@ -79,7 +88,7 @@ def get_input(args: argparse.Namespace) -> str:
             raise ValueError(f"environment variable {args.input_env} is not set")
         return os.environ[args.input_env]
 
-    path = args.input_file or fixture_path(args.day, "input.txt")
+    path = args.input_file or task_fixture_path(args.day, args.task, "input")
     return path.read_text(encoding="utf-8")
 
 

@@ -18,17 +18,27 @@ python run.py full --day 1 --task 1 --input-file path/to/input.txt
 python -m unittest discover
 ```
 
-`run` defaults to that day's dummy `input.txt`. `full` first checks the
-selected task against `response.txt`, then runs it with the chosen input.
-Puzzle input is read in memory and is not copied into a fixture or output file.
-Use `--input-env VARIABLE` to read it directly from an environment variable.
+Each day has a shared `input.txt`, plus a separate `part1_response.txt` and
+`part2_response.txt`. Add `part1_input.txt` or `part2_input.txt` only when a
+task needs a different fixture; otherwise both tasks use the shared input.
+`test` compares each task's result with its own response file. `run` defaults
+to that task's input fixture, and `full` tests against its fixtures before
+running with the selected input. Puzzle input is read in memory and is not
+copied into a fixture or output file. Use `--input-env VARIABLE` to read it
+directly from an environment variable.
+
+Each day has its own `tasks/dayNN/requirements.txt`. Add external Python
+packages used by that day's solution there, one package per line (pin versions
+when reproducibility matters). Both GitHub Actions workflows install only the
+selected day's requirements; the starter manifests are empty, so no additional
+packages are installed until needed.
 
 ## Run from GitHub Actions
 
 For a fixture test, open **Actions → Test Advent of Code solution → Run
 workflow** and select a day and task. This test action has no puzzle-input
-field: it reads that day's committed `input.txt` and `response.txt` fixtures
-and runs `python run.py test --day DAY --task TASK`.
+field: it reads the selected task's committed input and response fixtures and
+runs `python run.py test --day DAY --task TASK`.
 
 To solve with your puzzle input, open **Actions → Solve Advent of Code solution
 → Run workflow**, select a day and task, and paste the input into `Puzzle
