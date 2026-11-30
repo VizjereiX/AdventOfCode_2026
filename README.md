@@ -25,11 +25,17 @@ Use `--input-env VARIABLE` to read it directly from an environment variable.
 
 ## Run from GitHub Actions
 
-Open **Actions → Run Advent of Code solution → Run workflow**, select a day
-and task, and paste the input into `Puzzle input`. The workflow passes the
-value as the step-scoped `AOC_INPUT` environment variable; the runner does not
-write it to a file, artifact, cache, or log. The variable disappears with the
-job. The workflow has read-only repository permissions.
+For a fixture test, open **Actions → Test Advent of Code solution → Run
+workflow** and select a day and task. This test action has no puzzle-input
+field: it reads that day's committed `input.txt` and `response.txt` fixtures
+and runs `python run.py test --day DAY --task TASK`.
+
+To solve with your puzzle input, open **Actions → Solve Advent of Code solution
+→ Run workflow**, select a day and task, and paste the input into `Puzzle
+input`. The solve workflow passes it as the step-scoped `AOC_INPUT`
+environment variable; the runner does not write it to a file, artifact,
+cache, or log. The variable disappears with the job. Both workflows have
+read-only repository permissions.
 
 GitHub retains workflow-dispatch event data as run metadata and makes it
 available to people who can access that run. Do not enter data that must not
