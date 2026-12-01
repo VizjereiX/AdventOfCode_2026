@@ -1,6 +1,6 @@
 from aoc.solution import Solution
 from collections import defaultdict
-
+import logging
 
 class BaseDay1(Solution):
     """ Create a base solution for both parts at once, they are doing the same job, only sorting direction is diffirent"""
