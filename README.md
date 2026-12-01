@@ -35,6 +35,10 @@ packages are installed until needed.
 
 ## Run from GitHub Actions
 
+The **Check Python syntax** workflow runs automatically on pushes and pull
+requests. It compiles the repository's Python sources with Python 3.12, without
+installing any third-party packages.
+
 For a fixture test, open **Actions → Test Advent of Code solution → Run
 workflow** and select a day and task. This test action has no puzzle-input
 field: it reads the selected task's committed input and response fixtures and
