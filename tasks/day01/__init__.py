@@ -8,7 +8,7 @@ class BaseDay1(Solution):
         self.logger = logger
         self.reverse = True
         
-    def solve(self, input_text: str, reverse=True) -> int:
+    def solve(self, input_text: str) -> int:
         # defaultdict will prevent us from keyerror for non-existing keys
         counts = defaultdict(int)
         for line in self.get_input(input_text):  
